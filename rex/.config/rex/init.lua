@@ -67,16 +67,30 @@ local function shell_in(directory, initial_input)
 end
 
 local function split(options)
-  local _, err = rex.session.new_split({
+  local ratio = options.anchor_share or 0.5
+  local created, err = rex.session.new_split({
     anchor_id = options.anchor,
     direction = options.direction,
     side = "after",
-    ratio = options.anchor_share or 0.5,
+    ratio = ratio,
     focus = options.focus ~= false,
     layout = options.layout,
   })
   if err ~= nil then
     error(err, 0)
+  end
+  return {
+    direction = options.direction,
+    before_block_id = options.anchor,
+    after_block_id = created.block_ids[1],
+    ratio = ratio,
+  }
+end
+
+local function restore_after_autobalance(borders)
+  rex.exec({ "sleep", "0.2" })
+  for _, border in ipairs(borders) do
+    rex.session.resize_pane(border)
   end
 end
 
@@ -118,20 +132,23 @@ rex.action({
   run = function(ctx)
     local editor = ctx.block_id
     local directory = pane_directory(editor)
-    split({
-      anchor = editor,
-      direction = "horizontal",
-      anchor_share = 0.65,
-      focus = false,
-      layout = shell_in(directory, "source ~/dotfiles/.env >/dev/null 2>&1; ${AI_TOOL:-gemini}\n"),
-    })
-    split({
-      anchor = editor,
-      direction = "vertical",
-      anchor_share = 0.7,
-      layout = shell_in(directory),
-    })
+    local borders = {
+      split({
+        anchor = editor,
+        direction = "horizontal",
+        anchor_share = 0.65,
+        focus = false,
+        layout = shell_in(directory, "source ~/dotfiles/.env >/dev/null 2>&1; ${AI_TOOL:-gemini}\n"),
+      }),
+      split({
+        anchor = editor,
+        direction = "vertical",
+        anchor_share = 0.7,
+        layout = shell_in(directory),
+      }),
+    }
     rex.block.call(terminal, "write", { block_id = editor, data = "nvim .\r" })
+    restore_after_autobalance(borders)
   end,
 })
 
