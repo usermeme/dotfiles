@@ -23,6 +23,7 @@ My personal configuration files managed with [GNU Stow](https://www.gnu.org/soft
    stow ghostty
    stow nvim
    stow opencode
+   stow rex
    stow scripts
    stow tmux
    stow zsh
@@ -56,6 +57,23 @@ The color shows only on non-active windows. The green "done" highlight clears wh
 
 To change which events map to which state, edit `claude/.claude/hooks/tmux-status.hooks.json` and re-run `install-hooks.sh`.
 
+## Rex
+
+`rex/.config/rex/init.lua` ports the tmux workflow to [Rex](https://www.superlogical.com/rex/docs). Apply changes with `rex config reload` (or `Ctrl+b r`).
+
+| Keys | Action |
+|---|---|
+| `Ctrl+h/j/k/l` | Move between panes; passed through to Neovim when it is in the foreground |
+| `Ctrl+b %` / `Ctrl+b "` | Split right / down in the current directory |
+| `Ctrl+b c` | New tab in the current directory |
+| `Ctrl+b H/J/K/L` | Resize the pane |
+| `Ctrl+b I` | IDE layout: nvim, terminal, AI tool from `.env` |
+| `Ctrl+b Ctrl+b` | Send `Ctrl+b` to the program |
+
+The usual tmux defaults (`n`, `p`, `1`-`9`, `z`, `x`, `&`, `,`, `$`, `s`, `w`, `o`, `;`, `[`, `]`, `!`, `:`) are bound after the prefix too.
+
+Neovim crosses from its outermost split into the next Rex pane through the `focus_pane` action (`nvim/.config/nvim/lua/plugins/tmux.lua`).
+
 ## Agent formatting daemons (eslint_d + prettierd)
 
 `scripts/.local/bin/format-with-daemons.sh` is the shared pipeline: `eslint_d --fix`
@@ -82,6 +100,7 @@ Notes:
 - `ghostty/`: Ghostty terminal configuration
 - `nvim/`: Neovim configuration
 - `opencode/`: OpenCode configuration (formatter only; secrets stay machine-local)
+- `rex/`: Rex configuration (tmux-style key bindings)
 - `scripts/`: Custom shell scripts
 - `tmux/`: Tmux configuration
 - `zsh/`: Zsh configuration (prompt, PATH, language toolchains; local overrides in `~/.zshrc.local`)
