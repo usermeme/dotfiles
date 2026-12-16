@@ -4,6 +4,6 @@ macos-option-as-alt = true
 # Boot directly into Tmux (using the Apple Silicon Homebrew path)
 command = /opt/homebrew/bin/tmux new-session -A -s main
 font-family = "Hack Nerd Font"
-theme = TokyoNight Day
+theme = GitHub Light Default
 window-theme = light
 
