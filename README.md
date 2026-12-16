@@ -42,6 +42,12 @@ My personal configuration files managed with [GNU Stow](https://www.gnu.org/soft
    ```
    Safe to re-run: it replaces its own entries, keeps any other hooks and backs up the file first.
 
+4. (Optional, only if Antigravity CLI is installed) Merge the Antigravity CLI settings (e.g. light `colorScheme`) into `~/.gemini/antigravity-cli/settings.json`:
+   ```bash
+   ~/.gemini/antigravity-cli-config/install-settings.sh
+   ```
+   Safe to re-run: it merges `settings.overrides.json` on top of existing settings and backs up the file first.
+
 ## Claude Code tmux status
 
 `claude/.claude/hooks/tmux-status.sh` colors the tmux window that runs Claude Code:
